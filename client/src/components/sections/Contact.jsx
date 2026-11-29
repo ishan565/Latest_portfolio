@@ -14,6 +14,9 @@ const fadeUp = {
   }),
 };
 
+const { VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY } = import.meta.env;
+const emailConfigured = VITE_EMAILJS_SERVICE_ID && VITE_EMAILJS_TEMPLATE_ID && VITE_EMAILJS_PUBLIC_KEY;
+
 const socials = [
   { icon: FaLinkedinIn, href: socialLinks.linkedin, label: 'LinkedIn', color: '#0A66C2' },
   { icon: FaGithub, href: socialLinks.github, label: 'GitHub', color: '#ffffff' },
@@ -31,14 +34,19 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!emailConfigured) {
+      const query = new URLSearchParams({ subject: 'Portfolio inquiry from ' + form.name, body: form.message + '\n\n' + form.name + '\n' + form.email });
+      window.location.href = 'mailto:' + socialLinks.email + '?' + query.toString().replaceAll('+', '%20');
+      return;
+    }
     setStatus('sending');
 
     try {
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID',
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID',
+        VITE_EMAILJS_SERVICE_ID,
+        VITE_EMAILJS_TEMPLATE_ID,
         { from_name: form.name, from_email: form.email, message: form.message, to_name: 'Ishan' },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY'
+        VITE_EMAILJS_PUBLIC_KEY
       );
 
       fetch('/api/contact', {
@@ -59,20 +67,13 @@ export default function Contact() {
   return (
     <section id="contact" ref={sectionRef} className="section-padding relative overflow-hidden">
       {/* Background effects */}
-      <div className="glow-orb glow-orb-1 top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2" />
-      <div className="glow-orb glow-orb-3 bottom-[10%] right-[10%]" />
-      <div className="section-number">04</div>
 
       <div className="w-full max-w-[100rem] mx-auto relative">
         <motion.div variants={fadeUp} initial="hidden" animate={isInView ? 'visible' : 'hidden'} className="mb-16">
-          <p className="text-sm font-mono text-violet-400 tracking-wider mb-3 flex items-center gap-3">
-            <span className="w-8 h-px bg-gradient-to-r from-violet-500 to-transparent" />
-            04 . GET IN TOUCH
-          </p>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold">
             Let's <span className="gradient-text">Connect</span>
           </h2>
-          <p className="text-slate-400 mt-4 max-w-xl text-base md:text-lg">
+          <p className="text-graphite mt-4 max-w-xl text-base md:text-lg">
             Have a project in mind, want to collaborate, or just want to say hi? I'd love to hear from you.
           </p>
         </motion.div>
@@ -81,15 +82,15 @@ export default function Contact() {
           {/* Left — socials */}
           <motion.div variants={fadeUp} initial="hidden" animate={isInView ? 'visible' : 'hidden'} custom={1} className="space-y-8">
             <div>
-              <h3 className="text-xl font-display font-semibold text-white mb-2">Reach out directly</h3>
-              <p className="text-slate-400">
+              <h3 className="text-xl font-display font-semibold text-ink mb-2">Reach out directly</h3>
+              <p className="text-graphite">
                 Have a freelance project, full-time opportunity, or just want to build something cool together? My inbox is always open.
               </p>
             </div>
 
             <a
               href={`mailto:${socialLinks.email}`}
-              className="inline-block text-lg md:text-xl font-display gradient-text-animated border-b border-violet-500/30 hover:border-cyan-500 pb-1 transition-colors"
+              className="inline-block text-lg md:text-xl font-display gradient-text-animated border-b border-rule hover:border-graphite pb-1 transition-colors"
             >
               {socialLinks.email}
             </a>
@@ -104,7 +105,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="w-12 h-12 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-white hover:border-violet-500/40 hover:bg-violet-500/10 transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:shadow-violet-500/20"
+                    className="w-12 h-12 rounded-xl glass flex items-center justify-center text-graphite hover:text-ink hover:border-graphite hover:bg-sand transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:shadow-black/10"
                   >
                     <Icon className="text-xl" />
                   </a>
@@ -112,21 +113,6 @@ export default function Contact() {
               })}
             </div>
 
-            {/* Decorative lines */}
-            <div className="hidden lg:block pt-8">
-              <div className="flex gap-2">
-                {[...Array(5)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="h-1 rounded-full"
-                    style={{ background: `linear-gradient(90deg, #7c3aed, #06b6d4)`, width: `${60 - i * 10}px` }}
-                    initial={{ scaleX: 0 }}
-                    animate={isInView ? { scaleX: 1 } : {}}
-                    transition={{ delay: 0.8 + i * 0.1, duration: 0.6 }}
-                  />
-                ))}
-              </div>
-            </div>
           </motion.div>
 
           {/* Right — form */}
@@ -143,7 +129,7 @@ export default function Contact() {
               { id: 'email', label: 'Email', type: 'email', placeholder: 'your@email.com', autoComplete: 'email' },
             ].map((field) => (
               <div key={field.id} className="relative">
-                <label htmlFor={field.id} className={`block text-sm font-medium mb-2 transition-colors duration-300 ${focusedField === field.id ? 'text-violet-400' : 'text-slate-400'}`}>
+                <label htmlFor={field.id} className={`block text-sm font-medium mb-2 transition-colors duration-300 ${focusedField === field.id ? 'text-graphite' : 'text-graphite'}`}>
                   {field.label}
                 </label>
                 <input
@@ -163,7 +149,7 @@ export default function Contact() {
             ))}
 
             <div>
-              <label htmlFor="message" className={`block text-sm font-medium mb-2 transition-colors duration-300 ${focusedField === 'message' ? 'text-violet-400' : 'text-slate-400'}`}>
+              <label htmlFor="message" className={`block text-sm font-medium mb-2 transition-colors duration-300 ${focusedField === 'message' ? 'text-graphite' : 'text-graphite'}`}>
                 Message
               </label>
               <textarea
@@ -183,7 +169,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="group flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-sm hover:shadow-2xl hover:shadow-violet-500/30 transition-all duration-500 hover:-translate-y-1 hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="group flex items-center gap-2 px-8 py-3.5 rounded-full bg-ink text-paper font-semibold text-sm hover:shadow-2xl hover:shadow-black/10 transition-all duration-500 hover:-translate-y-1 hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {status === 'sending' && (
                 <>
@@ -198,7 +184,7 @@ export default function Contact() {
               {status === 'error' && 'Failed. Try Again'}
               {status === 'idle' && (
                 <>
-                  Send Message
+                  {emailConfigured ? 'Send message' : 'Open email draft'}
                   <HiPaperAirplane className="text-lg group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
                 </>
               )}

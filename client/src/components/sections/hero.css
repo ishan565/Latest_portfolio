@@ -1,0 +1,36 @@
+.intro {
+  background: var(--paper);
+  padding: clamp(8rem, 16vh, 11rem) clamp(1.5rem, 7vw, 8rem) clamp(4rem, 10vh, 7rem);
+}
+.intro-layout { max-width: 82rem; margin: auto; display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(2.5rem, 6vw, 7rem); align-items: center; }
+.intro-copy { animation: settle .68s ease-out both; }
+.intro-role, .plot-readout { font: .86rem 'JetBrains Mono', monospace; color: var(--graphite); }
+.intro-role span { color: #877560; margin: 0 .3em; }
+.intro h1 { font: 600 clamp(5.3rem, 9vw, 9.4rem)/.9 'Space Grotesk', sans-serif; letter-spacing: -.08em; color: var(--ink); margin: 1.8rem 0; }
+.intro h1 em { display: block; font: italic 400 1.12em/.93 Georgia, serif; letter-spacing: -.075em; color: #665641; }
+.intro-bio { max-width: 32rem; color: var(--graphite); font-size: clamp(1rem, 1.4vw, 1.16rem); line-height: 1.65; }
+.intro-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
+.intro-links a, .plot-controls button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .75rem 1rem; border: 1px solid #8d8374; border-radius: .3rem; font-weight: 550; transition: background .2s, transform .2s; }
+.work-link { background: var(--ink); color: var(--paper); }
+.resume-link { color: var(--ink); }
+.intro-links a:hover { transform: translateY(-2px); }
+.work-link:hover { background: #443b30; }
+.resume-link:hover, .plot-controls button:hover { background: var(--sand); }
+.intro-contact { display: inline-block; color: var(--graphite); font-size: .9rem; margin-top: 1rem; text-decoration: underline; text-underline-offset: .3em; }
+.landscape { min-width: 0; border-block: 1px solid var(--rule); animation: settle .85s ease-out both; }
+.landscape figcaption { display: flex; gap: .6rem; align-items: baseline; color: var(--ink); font-size: 1.05rem; padding-block: .9rem; }
+.plot-symbol { color: #695640; font: italic 1.5rem Georgia, serif; }
+.loss-plot { width: 100%; height: auto; overflow: visible; display: block; background-image: radial-gradient(#7e715631 .8px, transparent .8px); background-size: 14px 14px; }
+.plot-readout, .plot-controls { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.plot-readout { margin-block: .8rem; font-variant-numeric: tabular-nums; }
+.plot-readout b { color: var(--ink); font-weight: 500; }
+.plot-controls { margin-bottom: 1rem; }
+.plot-controls input { min-width: 0; flex: 1; height: 1.8rem; accent-color: var(--ink); cursor: pointer; }
+.plot-controls button { min-width: 7.5rem; padding: .5rem .8rem; font-size: .87rem; }
+@keyframes settle { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  .intro { padding-top: 7rem; }
+  .intro-layout { grid-template-columns: 1fr; }
+  .intro h1 { font-size: clamp(4.2rem, 13vw, 6.4rem); }
+  .intro h1 em { display: inline; }
+}

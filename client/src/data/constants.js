@@ -47,8 +47,9 @@ import { TbBrain, TbMathFunction } from 'react-icons/tb';
 import { MdOutlineImageSearch, MdCloudUpload } from 'react-icons/md';
 
 export const navLinks = [
-  { id: 'about', title: 'About' },
   { id: 'projects', title: 'Projects' },
+  { id: 'contributions', title: 'Open source' },
+  { id: 'about', title: 'About' },
   { id: 'skills', title: 'Skills' },
   { id: 'contact', title: 'Contact' },
 ];
@@ -69,15 +70,9 @@ export const heroContent = {
 
 export const aboutContent = {
   bio: [
-    "Software & Development Intern at Cvent alongside building full stack products that are both powerful and beautiful. I work across React, Next.js, Node.js, Express, and Spring Boot, and have hands-on experience with enterprise platforms like Salesforce and Informatica.",
-    "Day to day at Cvent, I build AI agents, ship microservices on AWS and GCP with Docker and Kubernetes, and keep everything on track through Jira. Outside of work, I dig into Gen AI, RAG pipelines, and neural networks. I've applied them to real projects like skin cancer detection and intelligent waste sorting.",
-    "I like working where engineering meets impact. Whether it's a polished frontend, a resilient backend, or an ML pipeline, I care about shipping things that actually matter.",
-  ],
-  stats: [
-    { label: 'Projects Shipped', value: '10+' },
-    { label: 'Technologies', value: '25+' },
-    { label: 'Lines of Code', value: '5000+' },
-    { label: 'Contributions', value: '200+' },
+    "I study computer science at Punjab Engineering College in Chandigarh. I worked on development and integrations at Cvent and am joining ZS Associates as a Software Engineering Associate in 2027.",
+    "At Cvent, I moved enterprise workflows into Python, connected Snowflake and Salesforce, and wrote pytest coverage for the migration. One workflow processed more than 500,000 event records.",
+    "Outside enterprise software, I build full-stack ML applications. In TalentTrail, I use semantic matching and keyword analysis to explain how a résumé fits a role.",
   ],
   education: {
     degree: 'B.Tech in Computer Science',
@@ -154,6 +149,19 @@ export const aboutContent = {
 
 export const projects = [
   {
+    title: 'TalentTrail',
+    category: 'AI applications',
+    description: 'A job-search workspace that explains how a résumé matches a role and shows which skills are missing.',
+    longDescription: 'TalentTrail brings résumé parsing, job discovery and application tracking into one workflow. LangGraph coordinates the agents behind a FastAPI service. The React interface breaks down match scores and tracks applications on a Kanban board.',
+    tags: ['LangGraph', 'FastAPI', 'React', 'TypeScript', 'Azure OpenAI'],
+    image: '/projects/talenttrail.webp',
+    imageAlt: 'TalentTrail Autopilot showing the nine-agent pipeline and a job match',
+    live: 'https://talent-trail-mu.vercel.app/',
+    github: 'https://github.com/ishan565/TalentTRAIL',
+    featured: true,
+    highlights: ['Explainable match scores', 'Skill-gap analysis', 'Application tracking'],
+  },
+  {
     title: 'DermaScan AI',
     description:
       'AI-powered skin cancer detection system using CNN deep learning models with real-time image analysis, OpenCV preprocessing, and diagnostic insights.',
@@ -178,6 +186,19 @@ export const projects = [
     live: '#',
     featured: true,
     highlights: ['MCDA weighted scoring engine', 'Explainable AI (XAI) reasoning', 'Local RAG with cosine similarity', 'Scenario simulation & comparison'],
+  },
+  {
+    title: 'Neuro-Fuzzy Traffic Controller',
+    category: 'Applied machine learning',
+    description: 'A four-way intersection simulator that adjusts green lights as traffic builds and gives approaching emergency vehicles priority.',
+    longDescription: 'I combined a 28-rule Mamdani fuzzy controller with a TensorFlow neural network. The simulator shows how vehicle count, traffic density and waiting time affect a signal. The project compares the controllers on 5,000 synthetic traffic scenarios.',
+    tags: ['Python', 'TensorFlow', 'scikit-fuzzy'],
+    image: '/projects/traffic-controller.webp',
+    imageAlt: 'Smart Traffic Signal Control dashboard showing the intersection and signal phase',
+    live: 'https://neuro-fuzzy-traffic-controller.vercel.app/dashboard/index.html',
+    github: 'https://github.com/ishan565/neuro-fuzzy-traffic-controller',
+    featured: true,
+    highlights: ['Adaptive signal timing', 'Emergency vehicle priority', 'Comparison on synthetic traffic data'],
   },
   {
     title: 'Attendify',

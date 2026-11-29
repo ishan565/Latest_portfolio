@@ -1,403 +1,138 @@
-import { useRef, useCallback, useState, useEffect } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { HiChevronLeft, HiChevronRight, HiCode, HiExternalLink, HiPlus, HiX } from 'react-icons/hi';
 import { projects } from '../../data/constants';
-import { HiExternalLink, HiCode, HiX, HiChevronLeft, HiChevronRight, HiArrowRight } from 'react-icons/hi';
-import { FaStar } from 'react-icons/fa';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 50 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay: i * 0.12, ease: [0.25, 0.46, 0.45, 0.94] },
-  }),
-};
+const controlClass = 'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-rule text-ink hover:border-graphite hover:bg-sand disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-ink';
 
-/* ==================== PROJECT MODAL ==================== */
-function ProjectModal({ project, onClose }) {
+function ProjectDialog({ project, onDismiss }) {
+  const dialogRef = useRef(null);
+
   useEffect(() => {
-    const handleEsc = (e) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', handleEsc);
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
     document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener('keydown', handleEsc);
-      document.body.style.overflow = '';
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
     };
-  }, [onClose]);
+  }, []);
+
+  const hasGitHub = project.github && project.github !== '#';
+  const source = hasGitHub && /^https:\/\/github\.com\/[^/?#]+\/[^/?#]+/.test(project.github);
 
   return (
-    <motion.div
-      className="fixed inset-0 z-[999] flex items-center justify-center p-4 md:p-8"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
+    <dialog
+      ref={dialogRef}
+      data-lenis-prevent
+      aria-labelledby="project-dialog-title"
+      onCancel={(event) => { event.preventDefault(); onDismiss(); }}
+      onClick={(event) => {
+        if (event.target !== dialogRef.current) return;
+        const rect = dialogRef.current.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX >= rect.right || event.clientY < rect.top || event.clientY >= rect.bottom) onDismiss();
+      }}
+      className="m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border border-rule bg-sheet text-ink shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm"
     >
-      {/* Backdrop */}
-      <motion.div
-        className="absolute inset-0 bg-black/80 backdrop-blur-md"
-        onClick={onClose}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-      />
-
-      {/* Modal */}
-      <motion.div
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#0a0a1a]/95 backdrop-blur-xl shadow-2xl shadow-violet-500/10"
-        initial={{ scale: 0.85, opacity: 0, y: 40 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.85, opacity: 0, y: 40 }}
-        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/5 border border-white/10 hover:bg-violet-500/20 hover:border-violet-500/40 transition-all duration-300 group"
-        >
-          <HiX className="text-xl text-slate-400 group-hover:text-white transition-colors" />
+      <div className="sticky top-0 z-10 flex h-0 justify-end">
+        <button type="button" onClick={onDismiss} aria-label="Close project details" className={controlClass + ' mr-3 mt-3 bg-sheet'}>
+          <HiX size={20} />
         </button>
-
-        {/* Hero Image */}
-        <div className="relative h-56 md:h-72 overflow-hidden rounded-t-2xl">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a1a] via-[#0a0a1a]/50 to-transparent" />
-
-          {/* Title overlay */}
-          <div className="absolute bottom-6 left-6 right-16">
-            <div className="flex items-center gap-3 mb-2">
-              {project.featured && (
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase bg-amber-500/20 border border-amber-500/40 text-amber-300">
-                  <FaStar className="text-[8px]" /> Featured
-                </span>
-              )}
-            </div>
-            <h3 className="text-3xl md:text-4xl font-display font-bold text-white">
-              {project.title}
-            </h3>
-          </div>
-        </div>
-
-        {/* Content */}
-        <div className="p-6 md:p-8 space-y-6">
-          {/* Short description */}
-          <p className="text-lg text-violet-300 font-medium leading-relaxed">
-            {project.description}
-          </p>
-
-          {/* Long description */}
-          <div className="space-y-3">
-            <h4 className="text-sm font-mono text-slate-500 tracking-wider uppercase">About this project</h4>
-            <p className="text-slate-400 leading-relaxed text-[15px]">
-              {project.longDescription}
-            </p>
-          </div>
-
-          {/* Highlights */}
-          {project.highlights && (
-            <div className="space-y-3">
-              <h4 className="text-sm font-mono text-slate-500 tracking-wider uppercase">Key Highlights</h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {project.highlights.map((h, i) => (
-                  <motion.div
-                    key={h}
-                    className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3 + i * 0.08 }}
-                  >
-                    <span className="mt-0.5 w-2 h-2 rounded-full bg-violet-500 shrink-0" />
-                    <span className="text-sm text-slate-300">{h}</span>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Tech stack */}
-          <div className="space-y-3">
-            <h4 className="text-sm font-mono text-slate-500 tracking-wider uppercase">Tech Stack</h4>
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag, i) => (
-                <motion.span
-                  key={tag}
-                  className="px-3 py-1.5 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-300 border border-violet-500/20"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.4 + i * 0.04 }}
-                >
-                  {tag}
-                </motion.span>
-              ))}
-            </div>
-          </div>
-
-          {/* Action buttons */}
-          <div className="flex flex-wrap gap-4 pt-2">
-            {project.github && project.github !== '#' && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-violet-500/40 hover:bg-violet-500/10 transition-all duration-300"
-              >
-                <HiCode className="text-lg text-violet-400" />
-                <span className="text-sm font-medium text-white">View Source Code</span>
-                <HiArrowRight className="text-sm text-slate-500 group-hover:text-violet-400 group-hover:translate-x-1 transition-all" />
-              </a>
-            )}
-            {project.live && project.live !== '#' && (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 transition-all duration-300"
-              >
-                <HiExternalLink className="text-lg text-white" />
-                <span className="text-sm font-medium text-white">Live Demo</span>
-                <HiArrowRight className="text-sm text-white/60 group-hover:translate-x-1 transition-all" />
-              </a>
-            )}
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-/* ==================== PROJECT CARD ==================== */
-function ProjectCard({ project, index, onClick }) {
-  const ref = useRef(null);
-  const cardRef = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-60px' });
-
-  const handleMouseMove = useCallback((e) => {
-    const card = cardRef.current;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    card.style.setProperty('--mouse-x', `${x}px`);
-    card.style.setProperty('--mouse-y', `${y}px`);
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -6;
-    const rotateY = ((x - centerX) / centerX) * 6;
-    card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    if (cardRef.current) cardRef.current.style.transform = '';
-  }, []);
-
-  return (
-    <motion.div
-      ref={ref}
-      variants={fadeUp}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
-      custom={index % 4}
-      className="shrink-0 w-[340px] md:w-[400px] lg:w-[420px] snap-center"
-    >
-      <div
-        ref={cardRef}
-        className="project-card group cursor-pointer h-full"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        onClick={() => onClick(project)}
-        style={{ transition: 'transform 0.3s ease-out, border-color 0.5s, box-shadow 0.5s' }}
-      >
-        {/* Image */}
-        <div className="relative h-52 md:h-60 overflow-hidden bg-[#0a0a1a]">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="project-image w-full h-full object-cover"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050010] via-[#050010]/40 to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-500" />
-
-          {/* Hover overlay */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 z-10">
-            <div className="px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-medium flex items-center gap-2">
-              View Details <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-
-          {/* Featured badge */}
-          {project.featured && (
-            <div className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase bg-amber-500/20 border border-amber-500/40 text-amber-300 backdrop-blur-sm z-10">
-              <FaStar className="text-[8px]" /> Featured
-            </div>
-          )}
-        </div>
-
-        {/* Content */}
-        <div className="relative p-6 z-10">
-          <h3 className="text-xl font-display font-bold text-white mb-2 group-hover:text-violet-300 transition-colors duration-300">
-            {project.title}
-          </h3>
-          <p className="text-sm text-slate-400 leading-relaxed mb-4 line-clamp-2">
-            {project.description}
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags.slice(0, 4).map((tag) => (
-              <span key={tag} className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-white/5 text-slate-500 border border-white/5">
-                {tag}
-              </span>
-            ))}
-            {project.tags.length > 4 && (
-              <span className="px-2.5 py-1 rounded-full text-[10px] font-medium bg-violet-500/10 text-violet-400 border border-violet-500/20">
-                +{project.tags.length - 4}
-              </span>
-            )}
-          </div>
-        </div>
       </div>
-    </motion.div>
+      <img src={project.image} alt={project.imageAlt || ''} className="w-full max-h-[45dvh] bg-paper object-contain" />
+      <div className="space-y-6 p-6 sm:p-8">
+        <div>
+          <h3 id="project-dialog-title" className="font-display text-3xl font-bold tracking-tight text-ink">{project.title}</h3>
+          <p className="mt-3 leading-relaxed text-graphite">{project.longDescription || project.description}</p>
+        </div>
+        {project.highlights?.length > 0 && (
+          <div>
+            <h4 className="mb-3 font-semibold text-ink">Implementation highlights</h4>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {project.highlights.map((item) => <li key={item} className="border-l-2 border-rule pl-3 text-sm leading-relaxed text-graphite">{item}</li>)}
+            </ul>
+          </div>
+        )}
+        <ul aria-label="Technologies" className="flex flex-wrap gap-2">
+          {project.tags.map((tag) => <li key={tag} className="rounded-md border border-rule bg-paper px-2.5 py-1 font-mono text-xs text-graphite">{tag}</li>)}
+        </ul>
+        {(hasGitHub || (project.live && project.live !== '#')) && (
+          <div className="flex flex-wrap gap-3 border-t border-rule pt-5">
+            {hasGitHub && <a className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper hover:bg-graphite" target="_blank" rel="noreferrer" href={project.github}><HiCode />{source ? 'Source code' : 'GitHub profile'}</a>}
+            {project.live && project.live !== '#' && <a className="inline-flex items-center gap-2 rounded-full border border-rule px-4 py-2.5 text-sm font-semibold text-ink hover:border-graphite" target="_blank" rel="noreferrer" href={project.live}><HiExternalLink />Live demo</a>}
+          </div>
+        )}
+      </div>
+    </dialog>
   );
 }
 
-/* ==================== PROJECTS SECTION ==================== */
 export default function Projects() {
-  const sectionRef = useRef(null);
-  const scrollRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
-
-  const checkScroll = useCallback(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 10);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
-  }, []);
+  const railRef = useRef(null);
+  const [selected, setSelected] = useState(null);
+  const [bounds, setBounds] = useState({ start: true, end: false });
 
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.addEventListener('scroll', checkScroll, { passive: true });
-    checkScroll();
-    return () => el.removeEventListener('scroll', checkScroll);
-  }, [checkScroll]);
+    const rail = railRef.current;
+    function measure() {
+      const start = rail.scrollLeft < 2;
+      const end = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+      setBounds((last) => last.start === start && last.end === end ? last : { start, end });
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(rail);
+    rail.addEventListener('scroll', measure, { passive: true });
+    measure();
+    return () => {
+      observer.disconnect();
+      rail.removeEventListener('scroll', measure);
+    };
+  }, []);
 
-  const scroll = (dir) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * 440, behavior: 'smooth' });
-  };
+  function navigate(direction) {
+    const rail = railRef.current;
+    const starts = Array.from(rail.children, (card) => card.offsetLeft);
+    const left = direction > 0
+      ? starts.find((value) => value > rail.scrollLeft + 2) ?? rail.scrollWidth
+      : starts.reverse().find((value) => value < rail.scrollLeft - 2) ?? 0;
+    rail.scrollTo({ left, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
 
   return (
-    <section id="projects" ref={sectionRef} className="section-padding relative overflow-hidden">
-      <div className="glow-orb glow-orb-2 top-[30%] left-[-10%]" />
-      <div className="glow-orb glow-orb-1 bottom-[20%] right-[-5%]" />
-      <div className="section-number">02</div>
-
-      <div className="w-full max-w-[100rem] mx-auto relative">
-        {/* Header + nav arrows */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-6">
-          <motion.div variants={fadeUp} initial="hidden" animate={isInView ? 'visible' : 'hidden'}>
-            <p className="text-sm font-mono text-violet-400 tracking-wider mb-3 flex items-center gap-3">
-              <span className="w-8 h-px bg-gradient-to-r from-violet-500 to-transparent" />
-              02 . MY WORK
-            </p>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold">
-              The Developer's <span className="gradient-text">Canvas</span>
-            </h2>
-            <p className="text-slate-400 mt-4 max-w-xl text-base md:text-lg">
-              Click any project to explore the full story.
-            </p>
-          </motion.div>
-
-          {/* Scroll arrows */}
-          <motion.div
-            className="flex items-center gap-3"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.5 }}
-          >
-            <span className="text-xs text-slate-500 font-mono mr-2 hidden md:block">scroll →</span>
-            <button
-              onClick={() => scroll(-1)}
-              disabled={!canScrollLeft}
-              className="p-3 rounded-full border border-white/10 bg-white/5 hover:bg-violet-500/20 hover:border-violet-500/40 disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-300"
-            >
-              <HiChevronLeft className="text-lg text-white" />
-            </button>
-            <button
-              onClick={() => scroll(1)}
-              disabled={!canScrollRight}
-              className="p-3 rounded-full border border-white/10 bg-white/5 hover:bg-violet-500/20 hover:border-violet-500/40 disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-300"
-            >
-              <HiChevronRight className="text-lg text-white" />
-            </button>
-          </motion.div>
-        </div>
-
-        {/* Horizontal carousel */}
-        <div className="relative">
-          {/* Left fade */}
-          {canScrollLeft && (
-            <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#050010] to-transparent z-10 pointer-events-none" />
-          )}
-          {/* Right fade */}
-          {canScrollRight && (
-            <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#050010] to-transparent z-10 pointer-events-none" />
-          )}
-
-          <div
-            ref={scrollRef}
-            className="flex gap-6 md:gap-8 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {projects.map((project, i) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                index={i}
-                onClick={setSelectedProject}
-              />
-            ))}
+    <section id="projects" aria-labelledby="projects-heading" className="section-padding relative overflow-hidden">
+      <div className="mx-auto max-w-[100rem]">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+          <h2 id="projects-heading" className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl lg:text-6xl">Selected <span className="text-graphite">projects</span></h2>
+          <div className="flex items-center gap-2">
+            <span className="mr-2 font-mono text-xs text-graphite">{projects.length} projects</span>
+            <button type="button" className={controlClass} disabled={bounds.start} aria-controls="project-carousel" aria-label="Previous project" onClick={() => navigate(-1)}><HiChevronLeft size={20} /></button>
+            <button type="button" className={controlClass} disabled={bounds.end} aria-controls="project-carousel" aria-label="Next project" onClick={() => navigate(1)}><HiChevronRight size={20} /></button>
           </div>
         </div>
-
-        {/* Project counter */}
-        <motion.div
-          className="mt-8 flex items-center gap-4"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.7 }}
-        >
-          <div className="flex gap-1.5">
-            {projects.map((_, i) => (
-              <div key={i} className="w-8 h-1 rounded-full bg-white/10 overflow-hidden">
-                <motion.div
-                  className="h-full bg-gradient-to-r from-violet-500 to-cyan-500 rounded-full"
-                  initial={{ width: '0%' }}
-                  animate={isInView ? { width: '100%' } : {}}
-                  transition={{ delay: 0.8 + i * 0.15, duration: 0.5 }}
-                />
+        <ul id="project-carousel" ref={railRef} aria-label="Project carousel" className="scrollbar-hide relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain py-2 sm:gap-6">
+          {projects.map((project) => (
+            <li key={project.title} className="group relative flex w-[90%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-rule bg-sheet transition-colors hover:border-graphite focus-within:border-graphite sm:w-[60%] lg:w-[43%] 2xl:w-[35%]">
+              <div className="aspect-[1.85/1] overflow-hidden border-b border-rule bg-sand">
+                <img src={project.image} loading="lazy" decoding="async" alt={project.imageAlt || ''} className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]" />
               </div>
-            ))}
-          </div>
-          <span className="text-xs font-mono text-slate-500">
-            {projects.length} Projects
-          </span>
-        </motion.div>
+              <div className="flex flex-1 flex-col p-5 md:p-6">
+                <p className="mb-2 font-mono text-xs leading-relaxed text-graphite">{project.category || project.tags.slice(0, 2).join(' / ')}</p>
+                <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight text-ink">{project.title}</h3>
+                <p className="my-3 flex-1 leading-relaxed text-graphite">{project.description}</p>
+                <div className="mt-3 flex items-center justify-between gap-3 border-t border-rule pt-3">
+                  <button type="button" onClick={() => setSelected(project)} aria-haspopup="dialog" aria-label={'View details for ' + project.title} className="inline-flex min-h-10 items-center gap-2 text-left text-sm font-semibold text-ink after:absolute after:inset-0">
+                  Project details <HiPlus aria-hidden="true" size={17} />
+                  </button>
+                  {project.live && project.live !== '#' && (
+                    <a className="relative z-10 inline-flex min-h-10 items-center gap-2 text-sm underline underline-offset-4" href={project.live} target="_blank" rel="noreferrer" aria-label={'Open ' + project.title + ' live demo'}>Live demo <HiExternalLink aria-hidden="true"/></a>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      {/* Modal */}
-      <AnimatePresence>
-        {selectedProject && (
-          <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-        )}
-      </AnimatePresence>
+      {selected && <ProjectDialog project={selected} onDismiss={() => setSelected(null)} />}
     </section>
   );
 }

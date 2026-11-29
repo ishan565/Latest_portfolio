@@ -34,9 +34,9 @@ function SkillCategory({ category, index }) {
         initial={{ opacity: 0, x: -20 }}
         animate={isInView ? { opacity: 1, x: 0 } : {}}
         transition={{ duration: 0.5, delay: index * 0.1 }}
-        className="text-lg font-display font-semibold text-white mb-6 flex items-center gap-3"
+        className="text-lg font-display font-semibold text-ink mb-6 flex items-center gap-3"
       >
-        <span className="w-8 h-px bg-gradient-to-r from-violet-500 to-transparent" />
+        <span className="w-8 h-px bg-rule" />
         {category.title}
       </motion.h3>
 
@@ -50,8 +50,8 @@ function SkillCategory({ category, index }) {
               className="skill-badge group"
               onMouseMove={handleMouseMove}
             >
-              <Icon className="text-xl transition-all duration-300 group-hover:scale-125 group-hover:drop-shadow-lg" style={{ color: skill.color }} />
-              <span className="text-sm text-slate-300 group-hover:text-white transition-colors font-medium relative z-10">
+              <Icon className="text-xl transition-all duration-300 group-hover:scale-125 group-hover:drop-shadow-lg" />
+              <span className="text-sm text-graphite group-hover:text-ink transition-colors font-medium relative z-10">
                 {skill.name}
               </span>
             </motion.div>
@@ -68,10 +68,6 @@ export default function Skills() {
 
   return (
     <section id="skills" ref={sectionRef} className="section-padding grid-bg relative overflow-hidden">
-      <div className="glow-orb glow-orb-1 top-[10%] right-[-5%]" />
-      <div className="glow-orb glow-orb-2 bottom-[5%] left-[-10%]" />
-      <div className="glow-orb glow-orb-3 top-[50%] left-[30%]" />
-      <div className="section-number">03</div>
 
       <div className="w-full max-w-[100rem] mx-auto relative">
         <motion.div
@@ -80,14 +76,10 @@ export default function Skills() {
           transition={{ duration: 0.7 }}
           className="mb-16"
         >
-          <p className="text-sm font-mono text-violet-400 tracking-wider mb-3 flex items-center gap-3">
-            <span className="w-8 h-px bg-gradient-to-r from-violet-500 to-transparent" />
-            03 . EXPERTISE
-          </p>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold">
             Skills & <span className="gradient-text">Technologies</span>
           </h2>
-          <p className="text-slate-400 mt-4 max-w-xl text-base md:text-lg">
+          <p className="text-graphite mt-4 max-w-xl text-base md:text-lg">
             The tools and technologies I use to bring ideas to life, from frontend frameworks to machine learning libraries.
           </p>
         </motion.div>

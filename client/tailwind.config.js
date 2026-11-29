@@ -4,6 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
+        paper: '#f4efe5',
+        sheet: '#fcf9f2',
+        sand: '#e8dfce',
+        ink: '#211e19',
+        graphite: '#544e44',
+        rule: '#c6bcaa',
         primary: '#7c3aed',
         secondary: '#06b6d4',
         accent: '#f59e0b',
