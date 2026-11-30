@@ -45,7 +45,14 @@ export default function Contact() {
       await emailjs.send(
         VITE_EMAILJS_SERVICE_ID,
         VITE_EMAILJS_TEMPLATE_ID,
-        { from_name: form.name, from_email: form.email, message: form.message, to_name: 'Ishan' },
+        {
+          ...form,
+          user_name: form.name,
+          user_email: form.email,
+          from_name: form.name,
+          from_email: form.email,
+          to_name: 'Ishan',
+        },
         VITE_EMAILJS_PUBLIC_KEY
       );
 
