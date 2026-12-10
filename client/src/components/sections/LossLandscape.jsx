@@ -54,18 +54,18 @@ export default function LossLandscape() {
   }
 
   return (
-    <figure className="landscape">
+    <figure className="landscape glass">
       <figcaption><span className="plot-symbol" aria-hidden="true">ƒ</span> Loss landscape</figcaption>
       <svg className="loss-plot" viewBox="0 0 560 285" role="img" aria-label="A wireframe quadratic loss surface with the current gradient descent position highlighted.">
         <defs>
           <linearGradient id="mesh-ink" gradientUnits="userSpaceOnUse" x1="40" x2="510" y1="90" y2="235">
-            <stop stopColor="#504532"/><stop offset=".47" stopColor="#766951"/><stop offset="1" stopColor="#302a23"/>
+            <stop stopColor="#37332c"/><stop offset=".47" stopColor="#70685a"/><stop offset="1" stopColor="#25221c"/>
           </linearGradient>
         </defs>
         <g fill="none" stroke="url(#mesh-ink)" strokeWidth="1.05">{mesh}</g>
-        <polyline fill="none" stroke="#a53e20" strokeWidth="3" points={path.slice(0, step + 1).map(p => project(...p).join(',')).join(' ')}/>
-        <circle cx={cx} cy={cy} r="10" fill="#bc6037" fillOpacity=".19"/>
-        <circle cx={cx} cy={cy} r="4" fill="#c45c32" stroke="#3c291b" strokeWidth="1.5"/>
+        <polyline fill="none" stroke="var(--ink)" strokeWidth="3" points={path.slice(0, step + 1).map(p => project(...p).join(',')).join(' ')}/>
+        <circle cx={cx} cy={cy} r="10" fill="var(--ink)" fillOpacity=".19"/>
+        <circle cx={cx} cy={cy} r="4" fill="var(--ink)" stroke="var(--sheet)" strokeWidth="1.5"/>
       </svg>
       <div className="plot-readout">
         <label htmlFor="iteration">Iteration <b>{String(step).padStart(2, '0')}</b></label>

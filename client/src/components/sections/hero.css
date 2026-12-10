@@ -1,36 +1,90 @@
 .intro {
-  background: var(--paper);
-  padding: clamp(8rem, 16vh, 11rem) clamp(1.5rem, 7vw, 8rem) clamp(4rem, 10vh, 7rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(8.5rem, 17vh, 12rem) 5% clamp(4rem, 9vh, 7rem);
+  background:
+    radial-gradient(ellipse at 86% 46%, #d9cdb7, transparent 52%),
+    radial-gradient(ellipse at 38% 95%, #eae1d0, transparent 52%),
+    var(--paper);
 }
-.intro-layout { max-width: 82rem; margin: auto; display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(2.5rem, 6vw, 7rem); align-items: center; }
-.intro-copy { animation: settle .68s ease-out both; }
-.intro-role, .plot-readout { font: .86rem 'JetBrains Mono', monospace; color: var(--graphite); }
-.intro-role span { color: #877560; margin: 0 .3em; }
-.intro h1 { font: 600 clamp(5.3rem, 9vw, 9.4rem)/.9 'Space Grotesk', sans-serif; letter-spacing: -.08em; color: var(--ink); margin: 1.8rem 0; }
-.intro h1 em { display: block; font: italic 400 1.12em/.93 Georgia, serif; letter-spacing: -.075em; color: #665641; }
+
+/* Broad arcs of reflected light show through the instrument glass. */
+.intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: .55;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 83% 138% at 102% -64%, transparent 79%, #b9aa902e 84%, #ffffffba 86%, #aa987b38 87%, transparent 93%),
+    radial-gradient(ellipse 78% 125% at 89% -45%, transparent 85%, #ab987b42 89%, #ffffffbf 90%, transparent 91%),
+    radial-gradient(ellipse 66% 97% at 88% 130%, transparent 66%, #aa977a2b 76%, #fffdf7be 78%, transparent 81%);
+}
+.intro-layout {
+  max-width: 82rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(2.5rem, 6vw, 7rem);
+  align-items: center;
+}
+.intro-role, .plot-readout { font: .875rem 'JetBrains Mono', monospace; color: var(--graphite); }
+.intro-role span { color: var(--ink); margin: 0 .3em; }
+.intro h1 { font: 600 clamp(5.3rem, 8.6vw, 8.6rem)/.9 'Space Grotesk', sans-serif; letter-spacing: -.075em; margin: 1.55rem 0; }
+.intro h1 em {
+  display: block;
+  width: fit-content;
+  padding-right: .12em;
+  font: italic 400 1.06em/1.03 Georgia, serif;
+  letter-spacing: -.07em;
+  color: var(--ink);
+}
 .intro-bio { max-width: 32rem; color: var(--graphite); font-size: clamp(1rem, 1.4vw, 1.16rem); line-height: 1.65; }
-.intro-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
-.intro-links a, .plot-controls button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .75rem 1rem; border: 1px solid #8d8374; border-radius: .3rem; font-weight: 550; transition: background .2s, transform .2s; }
-.work-link { background: var(--ink); color: var(--paper); }
-.resume-link { color: var(--ink); }
-.intro-links a:hover { transform: translateY(-2px); }
-.work-link:hover { background: #443b30; }
-.resume-link:hover, .plot-controls button:hover { background: var(--sand); }
+.intro-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.7rem; }
+.intro-links a, .plot-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .72rem 1.1rem;
+  border: 1px solid var(--control-edge);
+  border-radius: 2rem;
+  font-weight: 550;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%);
+  transition: background .2s, transform .2s;
+}
+.work-link { background: linear-gradient(155deg, #48443c, var(--ink) 65%); color: var(--paper); }
+.resume-link, .plot-controls button { background: var(--glass-sheen), var(--glass-base); box-shadow: var(--glass-depth); }
+.intro-links a:hover, .plot-controls button:hover { transform: translateY(-2px); filter: brightness(1.12); }
 .intro-contact { display: inline-block; color: var(--graphite); font-size: .9rem; margin-top: 1rem; text-decoration: underline; text-underline-offset: .3em; }
-.landscape { min-width: 0; border-block: 1px solid var(--rule); animation: settle .85s ease-out both; }
-.landscape figcaption { display: flex; gap: .6rem; align-items: baseline; color: var(--ink); font-size: 1.05rem; padding-block: .9rem; }
-.plot-symbol { color: #695640; font: italic 1.5rem Georgia, serif; }
-.loss-plot { width: 100%; height: auto; overflow: visible; display: block; background-image: radial-gradient(#7e715631 .8px, transparent .8px); background-size: 14px 14px; }
-.plot-readout, .plot-controls { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
-.plot-readout { margin-block: .8rem; font-variant-numeric: tabular-nums; }
+.landscape {
+  min-width: 0;
+  border-radius: 1.75rem;
+  padding: clamp(1rem, 2vw, 1.65rem);
+  box-shadow: var(--glass-depth), inset 3px 2px 4px #ffffff9c, 0 26px 44px -32px #76664a9e;
+}
+.landscape figcaption { display: flex; gap: .7rem; align-items: center; font-weight: 600; letter-spacing: -.02em; }
+.plot-symbol { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .65rem; background: rgb(255 255 255 / 32%); border: 1px solid var(--glass-rim); color: var(--ink); font: italic 1.35rem Georgia, serif; }
+.loss-plot {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-block: 1.1rem;
+  border: 1px solid var(--glass-rim);
+  border-radius: 1.15rem;
+  background: radial-gradient(#584b372b .8px, transparent .8px) 0 0 / 14px 14px,
+    linear-gradient(120deg, #fffdf7, var(--paper));
+}
+.plot-readout, .plot-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.plot-readout { font-variant-numeric: tabular-nums; margin-bottom: .55rem; }
 .plot-readout b { color: var(--ink); font-weight: 500; }
-.plot-controls { margin-bottom: 1rem; }
 .plot-controls input { min-width: 0; flex: 1; height: 1.8rem; accent-color: var(--ink); cursor: pointer; }
-.plot-controls button { min-width: 7.5rem; padding: .5rem .8rem; font-size: .87rem; }
-@keyframes settle { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.plot-controls button { min-width: 7.4rem; min-height: 2.75rem; padding: .5rem .8rem; font-size: .875rem; }
 @media (max-width: 760px) {
-  .intro { padding-top: 7rem; }
-  .intro-layout { grid-template-columns: 1fr; }
-  .intro h1 { font-size: clamp(4.2rem, 13vw, 6.4rem); }
-  .intro h1 em { display: inline; }
+  .intro { padding: 7rem 5% 3rem; }
+  .intro-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .intro h1 { font-size: clamp(3.9rem, 12vw, 6rem); }
+  .intro h1 em { display: inline-block; }
 }

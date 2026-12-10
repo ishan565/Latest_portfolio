@@ -13,7 +13,7 @@ export default function Footer() {
             Designed & Built by{' '}
             <span className="gradient-text-animated font-semibold">Ishan Gupta</span>
           </p>
-          <p className="text-xs text-graphite flex items-center gap-1">
+          <p className="text-sm text-graphite flex items-center gap-1">
             Made with <FaHeart className="text-graphite text-[10px]" /> using React & Framer Motion
           </p>
         </div>

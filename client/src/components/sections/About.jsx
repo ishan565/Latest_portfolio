@@ -45,14 +45,14 @@ export default function About() {
                 <div>
                   <h4 className="text-ink font-semibold text-sm">{aboutContent.education.degree}</h4>
                   <p className="text-graphite text-sm">{aboutContent.education.institution}</p>
-                  <p className="text-graphite text-xs mt-0.5">{aboutContent.education.location}</p>
+                  <p className="text-graphite text-sm mt-0.5">{aboutContent.education.location}</p>
                 </div>
               </div>
             </motion.div>
 
             {/* Certifications */}
             <motion.div variants={fadeUp} initial="hidden" animate={isInView ? 'visible' : 'hidden'} custom={4} className="w-full max-w-sm space-y-3">
-              <h4 className="text-xs font-mono text-graphite uppercase tracking-wider">Certifications</h4>
+              <h4 className="text-sm font-mono text-graphite uppercase tracking-wider">Certifications</h4>
               {aboutContent.certifications.map((cert, i) => {
                 const CertIcon = cert.icon;
                 return (
@@ -65,8 +65,8 @@ export default function About() {
                   >
                     <CertIcon className="text-lg text-graphite flex-shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-ink text-sm font-medium truncate">{cert.title}</p>
-                      <p className="text-graphite text-xs">{cert.issuer}</p>
+                      <p className="text-ink text-sm font-medium break-words">{cert.title}</p>
+                      <p className="text-graphite text-sm">{cert.issuer}</p>
                     </div>
                     <HiExternalLink className="text-graphite group-hover:text-graphite transition-colors flex-shrink-0" />
                   </a>
@@ -85,7 +85,7 @@ export default function About() {
 
             {/* Coding Profiles */}
             <motion.div variants={fadeUp} initial="hidden" animate={isInView ? 'visible' : 'hidden'} custom={6} className="pt-6">
-              <h4 className="text-xs font-mono text-graphite uppercase tracking-wider mb-4">Coding Profiles</h4>
+              <h4 className="text-sm font-mono text-graphite uppercase tracking-wider mb-4">Coding Profiles</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {aboutContent.codingProfiles.map((profile, i) => {
                   const Icon = profile.icon;
@@ -111,7 +111,7 @@ export default function About() {
                         <div className="flex items-center gap-2">
                           <span className="text-ink font-semibold text-sm">{profile.stat}</span>
                         </div>
-                        <p className="text-graphite text-xs truncate">{profile.platform} · {profile.detail}</p>
+                        <p className="text-graphite text-sm break-words">{profile.platform} · {profile.detail}</p>
                       </div>
                     </motion.a>
                   );
@@ -121,7 +121,7 @@ export default function About() {
 
             {/* Coursework */}
             <motion.div variants={fadeUp} initial="hidden" animate={isInView ? 'visible' : 'hidden'} custom={7} className="pt-6">
-              <h4 className="text-xs font-mono text-graphite uppercase tracking-wider mb-4">Relevant Coursework</h4>
+              <h4 className="text-sm font-mono text-graphite uppercase tracking-wider mb-4">Relevant Coursework</h4>
               <div className="flex flex-wrap gap-2">
                 {aboutContent.coursework.map((course, i) => (
                   <motion.span
@@ -129,7 +129,7 @@ export default function About() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : {}}
                     transition={{ delay: 1.2 + i * 0.06, duration: 0.4 }}
-                    className="px-3 py-1.5 glass rounded-lg text-xs text-graphite border border-rule hover:border-graphite hover:text-graphite transition-all duration-300 cursor-default"
+                    className="px-3 py-1.5 glass rounded-lg text-sm text-graphite border border-rule hover:border-graphite hover:text-graphite transition-all duration-300 cursor-default"
                   >
                     {course}
                   </motion.span>

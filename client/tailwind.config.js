@@ -8,7 +8,7 @@ export default {
         sheet: '#fcf9f2',
         sand: '#e8dfce',
         ink: '#211e19',
-        graphite: '#544e44',
+        graphite: '#403b34',
         rule: '#c6bcaa',
         primary: '#7c3aed',
         secondary: '#06b6d4',

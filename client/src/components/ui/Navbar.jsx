@@ -39,7 +39,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <nav aria-label="Main navigation" className="site-nav">
+    <nav aria-label="Main navigation" className="site-nav glass">
       <a className="wordmark" aria-label="Ishan Gupta, home" href="#top" onClick={() => setOpen(false)}>ig<span>.</span></a>
       <button ref={toggle} className="nav-toggle" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="site-links" onClick={() => setOpen(!open)}>
         {open ? <HiX/> : <HiMenuAlt3/>}

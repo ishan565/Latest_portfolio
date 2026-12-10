@@ -129,7 +129,7 @@ export default function Contact() {
             animate={isInView ? 'visible' : 'hidden'}
             custom={2}
             onSubmit={handleSubmit}
-            className="space-y-5"
+            className="glass space-y-5 rounded-3xl p-5 sm:p-8"
           >
             {[
               { id: 'name', label: 'Name', type: 'text', placeholder: 'Your name', autoComplete: 'name' },

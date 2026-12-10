@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { HiChevronLeft, HiChevronRight, HiCode, HiExternalLink, HiPlus, HiX } from 'react-icons/hi';
 import { projects } from '../../data/constants';
 
-const controlClass = 'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-rule text-ink hover:border-graphite hover:bg-sand disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-ink';
+const controlClass = 'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-graphite bg-sheet text-ink hover:border-graphite hover:bg-sand disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-ink';
 
 function ProjectDialog({ project, onDismiss }) {
   const dialogRef = useRef(null);
@@ -35,7 +35,7 @@ function ProjectDialog({ project, onDismiss }) {
       className="m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border border-rule bg-sheet text-ink shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm"
     >
       <div className="sticky top-0 z-10 flex h-0 justify-end">
-        <button type="button" onClick={onDismiss} aria-label="Close project details" className={controlClass + ' mr-3 mt-3 bg-sheet'}>
+        <button type="button" onClick={onDismiss} aria-label="Close project details" className={controlClass + ' mr-3 mt-3'}>
           <HiX size={20} />
         </button>
       </div>
@@ -54,7 +54,7 @@ function ProjectDialog({ project, onDismiss }) {
           </div>
         )}
         <ul aria-label="Technologies" className="flex flex-wrap gap-2">
-          {project.tags.map((tag) => <li key={tag} className="rounded-md border border-rule bg-paper px-2.5 py-1 font-mono text-xs text-graphite">{tag}</li>)}
+          {project.tags.map((tag) => <li key={tag} className="rounded-md border border-rule bg-paper px-2.5 py-1 font-mono text-sm text-graphite">{tag}</li>)}
         </ul>
         {(hasGitHub || (project.live && project.live !== '#')) && (
           <div className="flex flex-wrap gap-3 border-t border-rule pt-5">
@@ -104,19 +104,19 @@ export default function Projects() {
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <h2 id="projects-heading" className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl lg:text-6xl">Selected <span className="text-graphite">projects</span></h2>
           <div className="flex items-center gap-2">
-            <span className="mr-2 font-mono text-xs text-graphite">{projects.length} projects</span>
+            <span className="mr-2 font-mono text-sm text-graphite">{projects.length} projects</span>
             <button type="button" className={controlClass} disabled={bounds.start} aria-controls="project-carousel" aria-label="Previous project" onClick={() => navigate(-1)}><HiChevronLeft size={20} /></button>
             <button type="button" className={controlClass} disabled={bounds.end} aria-controls="project-carousel" aria-label="Next project" onClick={() => navigate(1)}><HiChevronRight size={20} /></button>
           </div>
         </div>
         <ul id="project-carousel" ref={railRef} aria-label="Project carousel" className="scrollbar-hide relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain py-2 sm:gap-6">
           {projects.map((project) => (
-            <li key={project.title} className="group relative flex w-[90%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-rule bg-sheet transition-colors hover:border-graphite focus-within:border-graphite sm:w-[60%] lg:w-[43%] 2xl:w-[35%]">
+            <li key={project.title} className="glass group relative flex w-[90%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-rule transition-colors hover:border-graphite focus-within:border-graphite sm:w-[60%] lg:w-[43%] 2xl:w-[35%]">
               <div className="aspect-[1.85/1] overflow-hidden border-b border-rule bg-sand">
                 <img src={project.image} loading="lazy" decoding="async" alt={project.imageAlt || ''} className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]" />
               </div>
               <div className="flex flex-1 flex-col p-5 md:p-6">
-                <p className="mb-2 font-mono text-xs leading-relaxed text-graphite">{project.category || project.tags.slice(0, 2).join(' / ')}</p>
+                <p className="mb-2 font-mono text-sm leading-relaxed text-graphite">{project.category || project.tags.slice(0, 2).join(' / ')}</p>
                 <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight text-ink">{project.title}</h3>
                 <p className="my-3 flex-1 leading-relaxed text-graphite">{project.description}</p>
                 <div className="mt-3 flex items-center justify-between gap-3 border-t border-rule pt-3">
