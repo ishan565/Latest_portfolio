@@ -2,6 +2,21 @@ import { FaCodeBranch, FaGithub } from 'react-icons/fa';
 
 const contributions = [
   {
+    repo: 'sricharanreddycheruku/ml-failure-lab', number: 117,
+    title: 'Reporting out-of-range CSV timestamps',
+    detail: 'The split checker now reports the filename and row when a timestamp offset would move the date outside the supported UTC range.',
+  },
+  {
+    repo: 'oscarbol09/jvm-mcp', number: 543,
+    title: 'Matching Unicode consistently in Spring bean filters',
+    detail: 'The glob matcher now handles Greek theta variants the same way as Java’s Unicode-aware regex engine.',
+  },
+  {
+    repo: 'TheAlgorithms/C-Plus-Plus', number: 3317,
+    title: 'Fixing ternary search on subranges',
+    detail: 'Both search variants now calculate probes within the active interval and correctly handle a single remaining element.',
+  },
+  {
     repo: 'sricharanreddycheruku/ml-failure-lab', number: 80, mergedAt: '2026-12-09T20:19:48Z',
     title: 'Testing ML experiments on macOS',
     detail: 'I added macOS to the GitHub Actions matrix for Python 3.11 through 3.14. Before updating the workflow and README, I ran all 327 tests on my M1 MacBook Air.',
@@ -52,7 +67,7 @@ export default function Contributions() {
                     <a className="relative inline-block mt-3 text-sm underline underline-offset-4" href={`${url}/issues/${discussion.number}#issuecomment-${discussion.comment}`}>Issue discussion #{discussion.number}</a>
                   )}
                 </div>
-                <span className="flex items-center gap-2 text-sm text-graphite"><FaCodeBranch aria-hidden="true"/> Merged <time dateTime={mergedAt}>{mergeDate.format(new Date(mergedAt))}</time></span>
+                <span className="flex items-center gap-2 text-sm text-graphite"><FaCodeBranch aria-hidden="true"/> {mergedAt ? <>Merged <time dateTime={mergedAt}>{mergeDate.format(new Date(mergedAt))}</time></> : 'Open PR'}</span>
               </li>
             );
           })}
