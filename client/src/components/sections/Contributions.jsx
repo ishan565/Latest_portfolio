@@ -7,7 +7,7 @@ const contributions = [
     detail: 'The split checker now reports the filename and row when a timestamp offset would move the date outside the supported UTC range.',
   },
   {
-    repo: 'oscarbol09/jvm-mcp', number: 543,
+    repo: 'oscarbol09/jvm-mcp', number: 543, mergedAt: '2026-12-15T00:24:45Z',
     title: 'Matching Unicode consistently in Spring bean filters',
     detail: 'The glob matcher now handles Greek theta variants the same way as Java’s Unicode-aware regex engine.',
   },
